@@ -77,6 +77,12 @@ class BamAlignment {
         return (this.flags & SUPPLEMENTARY_ALIGNMENT_FLAG) !== 0
     }
 
+    isDiscordant() {
+        return !this.isProperPair() ||
+            (this.cigar && this.cigar.toUpperCase().includes("S")) ||
+            this.isSupplementary()
+    }
+
     isFailsVendorQualityCheck() {
         return (this.flags & READ_FAILS_VENDOR_QUALITY_CHECK_FLAG) !== 0
     }
@@ -451,6 +457,8 @@ class BamAlignment {
                 return this.hasTag('SA') ? "chimeric" : ""
             case 'supplementary':
                 return this.isSupplementary() ? "supplementary" : ""
+            case 'referenceConcordance':
+                return this.isDiscordant() ? "DISCORDANT" : ""
             case 'readOrder':
                 if (this.isPaired() && this.isFirstOfPair()) {
                     return "first"

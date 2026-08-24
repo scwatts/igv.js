@@ -777,6 +777,7 @@ class AlignmentTrack extends TrackBase {
         }
         groupByMenuItems.push({key: 'chimeric', label: 'chimeric'})
         groupByMenuItems.push({key: 'supplementary', label: 'supplementary flag'})
+        groupByMenuItems.push({key: 'referenceConcordance', label: 'reference concordance'})
         groupByMenuItems.push({key: 'readOrder', label: 'read order'})
         //groupByMenuItems.push({key: 'phase', label: 'phase'})
 

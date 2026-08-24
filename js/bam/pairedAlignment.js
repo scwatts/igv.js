@@ -156,6 +156,9 @@ class PairedAlignment {
             case 'supplementary':
                 return this.firstAlignment.isSupplementary() ||
                 (this.secondAlignment && this.secondAlignment.isSupplementary()) ? "supplementary" : ""
+            case 'referenceConcordance':
+                return (this.firstAlignment.isDiscordant() ||
+                    (this.secondAlignment && this.secondAlignment.isDiscordant())) ? "DISCORDANT" : ""
             case 'readOrder':
                     return ""
             case 'phase':
